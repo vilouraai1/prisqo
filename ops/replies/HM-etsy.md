@@ -14,7 +14,7 @@ Date: 2026-11-29 (America/Chicago). Branch: hark-etsy-1099k. Requested by Jilsha
 - Monthly statement column layout (Date, Type, Title, Info, Currency, Amount, Fees & Taxes, Net, Tax Details), as shown in seller guides.
 
 ## Caveats
-- The workbook was built with openpyxl and not opened in Excel or Sheets here, so the formulas weren't recalculated in a spreadsheet app. Expected example result: variance 0.00, gross 150.00, net after Etsy costs 83.51. Open it once in Sheets and check before sharing.
+- Update 2026-11-29 (HM-45): the workbook was recalculated with the Python `formulas` engine (not Excel itself). The example gives sale rows 162.00, Etsy-remitted tax 12.00, gross 150.00, variance 0.00 ("Ties to Box 1a") and net 83.51, as expected. Still worth one look in Google Sheets before sharing.
 - Fee credits and odd rows are categorized by Title keywords. The "Other" total catches anything missed.
 - Not tax advice.
 
