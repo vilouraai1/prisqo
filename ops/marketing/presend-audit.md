@@ -26,3 +26,12 @@ Run it before each send day, after logging the previous day's sends. Any BLOCK l
 
 ## Reply-1 fact check (HM-50, 2026-11-29)
 `python3 reply1_check.py`: **57 Reply-1 Gemini lists checked, 0 mismatches.** Each list matches the question, the Nov 13, 2026 date, and the names and order in `data/ai-answers.json`. "Named with X" lists leave X out. All 57 businesses in `send-master.md` have a per-lead Reply 1. Re-run it after editing any reply file or the data.
+
+## Reply links and price (HM-51, 2026-11-29 ~12:00 PM CT)
+- **Links:** 54 unique prisqo.vilouraai.com URLs in `replies-variant-a-1.md`, `-a-2.md` and `replies-leads-8.md`. All return HTTP 200.
+- **Free-check prefills:** 52 links use only form-supported values, 7 categories and 7 cities, all present in `free-check.html`. For the 51 Reply 1s that pair a Gemini question with a free-check link, the link's category and city match that question in `data/ai-answers.json`. 0 mismatches.
+- **Reply 2 vs live /pricing:**
+  - $19 one-time, 6 buyer-style questions, 0–100 score, who AI names instead, cited sources, every prompt and answer: all match.
+  - The live page shows the 14-day refund ("email us within 14 days and we'll refund you in full"), which Reply 2's refund sentence matches.
+  - The `JILSHA-APPROVE` marker on that line is still open (Decision 3). If she drops the refund, remove it from Reply 2 the same day.
+- Not checked: whether the live free-check returns the same Nov 13 answer the reply quotes. Spot-check one before sending.
