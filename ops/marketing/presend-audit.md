@@ -40,3 +40,57 @@ Run it before each send day, after logging the previous day's sends. Any BLOCK l
 - `free-check.js` looks up the snapshot in `/data/ai-answers.json` by the prefilled `category` and `city`.
 - `https://prisqo.vilouraai.com/data/ai-answers.json` is **byte-identical** to the repo `data/ai-answers.json` (`cmp` clean), which HM-50 checked the 57 Reply 1 lists against. So each Reply 1 link shows the list the reply quotes.
 - Re-run if `data/ai-answers.json` changes: `curl -s https://prisqo.vilouraai.com/data/ai-answers.json | cmp - ../../data/ai-answers.json`
+
+## First-email addresses, live re-check (HM-55, 2026-11-29 ~12:10 PM CT)
+- **All 40 first-email addresses in Plan A were found on the business's own live site.** 32 were found by a direct page fetch. The other 8 were found by a rendered or contact-page fetch.
+- Every domain has an MX record (dns.google).
+- **22 of the 40 are Google-hosted.** Under HM-22 Case 2 (restart with Google-hosted leads only), the other 18 wait.
+- **Domain mismatches, both genuine:**
+  - All Source Plumbing's email is `@allsourceplumbingtx.com`, but its site is `allsourcetxplumbing.com`.
+  - Sunshine's email is `@sunshinefamilychiro.com`, but its site is `sunshinefamilychiropractic.com`.
+  - Both addresses are printed on the site, and both email domains have MX.
+- **Gmail addresses (Favero, Vanilla):** each practice's own site lists them. faverofamilydental.com shows the address on its contact, appointment, team, privacy and forms pages. This settles the PR #79 MX question: the address is a Gmail mailbox, and Gmail's MX is valid.
+- Re-check the morning of each send.
+
+| Business | Address | Found on | Mail host |
+|---|---|---|---|
+| Koala-T Heating & Air | nathan@callkhs.com | https://www.callkhs.com/ | Google |
+| Prime AC & Heat | service@primeacandheat.com | https://www.primeacandheat.com/ | Google |
+| FlowMo Plumbing | contactus@flowmoplumbing.com | https://flowmoplumbing.com/ | Google |
+| Core Chiropractic | admin@corechiropractic.org | https://corechiropractic.org/flower-mound-chiropractor-contact-us | Google |
+| Lighthouse Chiropractic | info@lighthousechiropractictx.com | https://www.lighthousechiropractictx.com/contact | Google |
+| GT Family Dentistry | info@gtfamilydental.com | https://gtfamilydental.com/appointment/ | Google |
+| Forward Health & Wellness | info@forwardhealthwellness.com | https://www.forwardhealthwellness.com/ | Google |
+| White Lotus Dental | frontoffice@whitelotusdental.com | https://www.whitelotusdental.com/ | Google |
+| Elisum Medspa | info@elisummedspa.com | https://www.elisummedspa.com/ | Google |
+| novera Med SPA | info@noveramedspa.com | https://www.noveramedspa.com/ | Google |
+| Flow State Chiropractic | frisco@flowstatechirotx.com | https://flowstatechirotx.com/contact-us/ | Google |
+| Firm Foundation Wellness Center | drcorey@firmfoundationtx.com | https://www.firmfoundationtx.com/contact | Google |
+| Top Flow Plumbing | info@topflowplumbing.com | https://topflowplumbing.com/contact-us/ | Google |
+| Red Ladder Roofing | office@redladderroofing.com | https://www.redladderroofing.com/ (footer + mailto) | Google |
+| 423 Roofing and Construction | george@423-roofing.com | https://423-roofing.com/ | Google |
+| INSPINE Wellness | info@inspinewellness.com | https://inspinewellness.com/ | Microsoft 365 |
+| Flink Family Dentistry | info@flinkfamilydentistry.com | https://www.flinkfamilydentistry.com/ | Microsoft 365 |
+| Pillar Chiropractic | drrankin@pillarchirotx.com | https://pillarchirotx.com/ | Microsoft 365 |
+| Renew Family Dentistry | smile@renewdentistry.com | https://www.renewdentistry.com/contact/ | Microsoft 365 |
+| LV Skin Aesthetics | lv@lvskinaesthetics.com | https://lvskinaesthetics.com/ (mailto) | Microsoft 365 |
+| AestheticFx | info@aestheticfx.com | https://aestheticfx.com/ | Microsoft 365 |
+| Grace Chiropractic & Wellness | admin@gracechirotx.com | https://gracechirotx.com/ | Microsoft 365 |
+| The Cooling King LLC | contact@thecoolingking.com | https://thecoolingking.com/ | Microsoft 365 |
+| All Source Plumbing | info@allsourceplumbingtx.com | https://allsourcetxplumbing.com/contact-us/ (site domain differs from email domain) | Microsoft 365 |
+| Berger Dental | bergerdental@bergerdental.com | https://bergerdental.com/contact | Microsoft 365 |
+| Favero Family Dental | faverofamilydental@gmail.com | https://www.faverofamilydental.com/contact-us/ (Gmail address) | Google |
+| NTX Aesthetics Medical Spa | info@ntxmedspa.com | https://ntxmedspa.com/ | Google |
+| Composure Aesthetics | info@composuredfw.com | https://www.composuredfw.com/ | Google |
+| Embodiment Spa Fusion | info@embodimentspafusion.com | https://www.embodimentspafusion.com/ (Location block) | Google |
+| Little Smiles Dentistry | info@littlesmileslewisville.com | https://www.littlesmileslewisville.com/ | mx.littlesmileslewisville.com.cust.a.hostedemail.com |
+| Leatherwood Family & Cosmetic Dentistry | smile@leatherwooddental.com | https://leatherwooddental.com/ | mx.paubox.com |
+| Denton Chiropractic Center | info@dentonchiro.com | https://www.dentonchiro.com/ (mailto) | mx-01-us-east-2.prod.hydra.sophos.com |
+| Denton Dental Care | marketing@mydentondental.com | https://mydentondental.com/ | Microsoft 365 |
+| Medford Chiropractic | info@medfordchirotx.com | https://medfordchirotx.com/ | Microsoft 365 |
+| Six One Clinic | frontdesk@sixoneclinic.com | https://sixoneclinic.com/ | Microsoft 365 |
+| Vanilla Family Dentistry | vanillafamilydentistry@gmail.com | https://www.vanillafamilydentistry.com/ (Gmail address) | Google |
+| Ma'Belle Med Spa | denton@mabellemedspa.com | https://www.mabellemedspa.com/ | mx01.ionos.com |
+| Sunshine Family Chiropractic | info@sunshinefamilychiro.com | https://sunshinefamilychiropractic.com/ (mailto; site domain differs from email domain) | Google |
+| Burgess Chiropractic | frontdesk@burgesschiro.com | https://www.burgesschiro.com/ | Microsoft 365 |
+| Rooted Chiropractic & Wellness Center | contactus@therootedchirotx.com | https://www.therootedchirotx.com/ | Google |
