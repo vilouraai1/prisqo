@@ -1,22 +1,22 @@
-# Master send calendar, 2026-11-30 to 2027-01-08 (HM-35)
+# Master send calendar, 2026-11-30 to 2027-01-15 (HM-35; agencies added by HM-40)
 
-**Plan only. Nothing has been sent. Jilsha sends every email, form and callback herself.** Built 2026-11-28 (America/Chicago) by script from the four files that each schedule sends: `send-calendar-hm-26.md`, `followups-11.md`, `replies-leads-8.md` and `followups-13.md`. If one of those changes, rebuild this (`/workspace/work/hm35/build.py`).
+**Plan only. Nothing has been sent. Jilsha sends every email, form and callback herself.** Built 2026-11-29 (America/Chicago) by script from the six files that each schedule sends: `send-calendar-hm-26.md`, `followups-11.md`, `replies-leads-8.md`, `followups-13.md`, `replies-agencies-2.md` and `followups-agencies-2.md`. If one of those changes, rebuild this: `python3 ops/marketing/build_send_master.py`.
 
 ## Why this exists
-The 5-a-day cap is across everything Jilsha sends, but the sends live in four files. Together they fill every weekday from Mon 2026-11-30 to Wed 2026-12-23 at or near the cap. That leaves **no room for the $49 missed-call result contacts** (`missed-call/README.md`: Hark drafts them Fri 2026-12-04 from the call log, callbacks are logged through Fri noon, and they count toward the same cap). Those results go to practices that just got 3 logged test calls. They're the warmest contacts on the board and the only ones tied to a paid offer, so they shouldn't wait behind cold first emails until January.
+The 5-a-day cap is across everything Jilsha sends, but the sends live in six files. Together they fill every weekday from Mon 2026-11-30 to Fri 2027-01-08 at or near the cap (see the day counts below). That leaves **no room for the $49 missed-call result contacts** (`missed-call/README.md`: Hark drafts them Fri 2026-12-04 from the call log, callbacks are logged through Fri noon, and they count toward the same cap). Those results go to practices that just got 3 logged test calls. They're the warmest contacts on the board and the only ones tied to a paid offer, so they shouldn't wait behind cold first emails until January.
 
 ## Which plan applies
-- **Plan A (default):** Jilsha has *not* given the $49 go (PR #47) and set up payment by Thu 2026-12-03. The four calendars stand as written. 97 sends, Mon 2026-11-30 to Wed 2026-12-30. No day is over 5.
-- **Plan B:** the $49 go and payment are in place by Thu 2026-12-03. Result contacts take every slot on Mon 2026-12-07, Tue 2026-12-08, Wed 2026-12-09, Thu 2026-12-10, Fri 2026-12-11 (12 emails, then 6 forms, then 6 callbacks: 24 contacts, at most 5 a day). Fri 2026-12-04 keeps its 5 planned sends, since the call log isn't closed until Fri noon. Everything planned from Mon 2026-12-07 on moves **5 business days later, same order, same daily counts**. Holidays skipped: 12-24, 12-25, 12-31, 2027-01-01. Follow-ups keep at least 4 business days after their first emails because everything moves together. Last send: Fri 2027-01-08. No day is over 5.
+- **Plan A (default):** Jilsha has *not* given the $49 go (PR #47) and set up payment by Thu 2026-12-03. The calendars stand as written. 123 sends, Mon 2026-11-30 to Fri 2027-01-08. No day is over 5.
+- **Plan B:** the $49 go and payment are in place by Thu 2026-12-03. Result contacts take every slot on Mon 2026-12-07, Tue 2026-12-08, Wed 2026-12-09, Thu 2026-12-10, Fri 2026-12-11 (12 emails, then 6 forms, then 6 callbacks: 24 contacts, at most 5 a day). Fri 2026-12-04 keeps its 5 planned sends, since the call log isn't closed until Fri noon. Everything planned from Mon 2026-12-07 on moves **5 business days later, same order, same daily counts**. Holidays skipped: 12-24, 12-25, 12-31, 2027-01-01. Follow-ups keep at least 4 business days after their first emails because everything moves together. Last send: Fri 2027-01-15. No day is over 5.
 - A result contact goes only when its practice has all 3 calls logged. Any slot a practice can't use goes to the next one in the list, or stays empty. Cold sends aren't pulled forward into it.
 - The success read (pain-check: ≥4 replies and ≥1 paid within 7 days of result emails) is due **Fri 2026-12-18** under Plan B.
 
 ## Checks the script ran
-- Per-day totals across all four files: max 5 (Plan A), max 5 (Plan B).
+- Per-day totals across all six files: max 5 (Plan A), max 5 (Plan B).
 - Weekends and holidays: none scheduled.
 - Gates are unchanged: bounce check before 12-01, daily inbox/spam check, a sent-log line per send, `do-not-email.md`, skip on reply or "no".
 
-## Plan A: as the four files have it
+## Plan A: as the files have it
 
 ### Mon 2026-11-30 (5)
 
@@ -178,11 +178,15 @@ The 5-a-day cap is across everything Jilsha sends, but the sends live in four fi
 | First email | Sunshine Family Chiropractic | `drafts-8.md` #10 |
 | First email | Burgess Chiropractic | `drafts-8.md` #11 |
 
-### Tue 2026-12-22 (1)
+### Tue 2026-12-22 (5)
 
 | Type | Business | Draft |
 |---|---|---|
 | First email | Rooted Chiropractic & Wellness Center | `drafts-8.md` #16 |
+| First email | Media Supreme | `drafts-agencies-2.md` #1 |
+| First email | Lamplighter Web Solutions | `drafts-agencies-2.md` #2 |
+| First email | Green Tulip | `drafts-agencies-2.md` #3 |
+| First email | JLee Marketing | `drafts-agencies-2.md` #4 |
 
 ### Wed 2026-12-23 (5)
 
@@ -214,11 +218,53 @@ The 5-a-day cap is across everything Jilsha sends, but the sends live in four fi
 | Follow-up | Sunshine Family Chiropractic | `followups-13.md` |
 | Follow-up | Burgess Chiropractic | `followups-13.md` |
 
-### Wed 2026-12-30 (1)
+### Wed 2026-12-30 (5)
 
 | Type | Business | Draft |
 |---|---|---|
 | Follow-up | Rooted Chiropractic & Wellness Center | `followups-13.md` |
+| First email | Bigfoot Build Studio | `drafts-agencies-2.md` #5 |
+| First email | Clarion Solutions | `drafts-agencies-2.md` #6 |
+| First email | Sky Limit Media | `drafts-agencies-2.md` #7 |
+| First email | Quantive Marketing | `drafts-agencies-2.md` #8 |
+
+### Mon 2027-01-04 (5)
+
+| Type | Business | Draft |
+|---|---|---|
+| First email | Prickly Pear Digital | `drafts-agencies-2.md` #9 |
+| First email | Kheiri Associates | `drafts-agencies-2.md` #10 |
+| First email | Everyday Media Group | `drafts-agencies-2.md` #11 |
+| First email | Stagetek | `drafts-agencies-2.md` #12 |
+| First email | Apex Digitech | `drafts-agencies-2.md` #13 |
+
+### Tue 2027-01-05 (4)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Media Supreme | `followups-agencies-2.md` |
+| Follow-up | Lamplighter Web Solutions | `followups-agencies-2.md` |
+| Follow-up | Green Tulip | `followups-agencies-2.md` |
+| Follow-up | JLee Marketing | `followups-agencies-2.md` |
+
+### Thu 2027-01-07 (4)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Bigfoot Build Studio | `followups-agencies-2.md` |
+| Follow-up | Clarion Solutions | `followups-agencies-2.md` |
+| Follow-up | Sky Limit Media | `followups-agencies-2.md` |
+| Follow-up | Quantive Marketing | `followups-agencies-2.md` |
+
+### Fri 2027-01-08 (5)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Prickly Pear Digital | `followups-agencies-2.md` |
+| Follow-up | Kheiri Associates | `followups-agencies-2.md` |
+| Follow-up | Everyday Media Group | `followups-agencies-2.md` |
+| Follow-up | Stagetek | `followups-agencies-2.md` |
+| Follow-up | Apex Digitech | `followups-agencies-2.md` |
 
 ## Plan B: $49 go by Thu 2026-12-03
 
@@ -431,11 +477,15 @@ The 5-a-day cap is across everything Jilsha sends, but the sends live in four fi
 | First email | Sunshine Family Chiropractic | `drafts-8.md` #10 |
 | First email | Burgess Chiropractic | `drafts-8.md` #11 |
 
-### Mon 2027-01-04 (1)
+### Mon 2027-01-04 (5)
 
 | Type | Business | Draft |
 |---|---|---|
 | First email | Rooted Chiropractic & Wellness Center | `drafts-8.md` #16 |
+| First email | Media Supreme | `drafts-agencies-2.md` #1 |
+| First email | Lamplighter Web Solutions | `drafts-agencies-2.md` #2 |
+| First email | Green Tulip | `drafts-agencies-2.md` #3 |
+| First email | JLee Marketing | `drafts-agencies-2.md` #4 |
 
 ### Tue 2027-01-05 (5)
 
@@ -467,15 +517,57 @@ The 5-a-day cap is across everything Jilsha sends, but the sends live in four fi
 | Follow-up | Sunshine Family Chiropractic | `followups-13.md` |
 | Follow-up | Burgess Chiropractic | `followups-13.md` |
 
-### Fri 2027-01-08 (1)
+### Fri 2027-01-08 (5)
 
 | Type | Business | Draft |
 |---|---|---|
 | Follow-up | Rooted Chiropractic & Wellness Center | `followups-13.md` |
+| First email | Bigfoot Build Studio | `drafts-agencies-2.md` #5 |
+| First email | Clarion Solutions | `drafts-agencies-2.md` #6 |
+| First email | Sky Limit Media | `drafts-agencies-2.md` #7 |
+| First email | Quantive Marketing | `drafts-agencies-2.md` #8 |
+
+### Mon 2027-01-11 (5)
+
+| Type | Business | Draft |
+|---|---|---|
+| First email | Prickly Pear Digital | `drafts-agencies-2.md` #9 |
+| First email | Kheiri Associates | `drafts-agencies-2.md` #10 |
+| First email | Everyday Media Group | `drafts-agencies-2.md` #11 |
+| First email | Stagetek | `drafts-agencies-2.md` #12 |
+| First email | Apex Digitech | `drafts-agencies-2.md` #13 |
+
+### Tue 2027-01-12 (4)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Media Supreme | `followups-agencies-2.md` |
+| Follow-up | Lamplighter Web Solutions | `followups-agencies-2.md` |
+| Follow-up | Green Tulip | `followups-agencies-2.md` |
+| Follow-up | JLee Marketing | `followups-agencies-2.md` |
+
+### Thu 2027-01-14 (4)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Bigfoot Build Studio | `followups-agencies-2.md` |
+| Follow-up | Clarion Solutions | `followups-agencies-2.md` |
+| Follow-up | Sky Limit Media | `followups-agencies-2.md` |
+| Follow-up | Quantive Marketing | `followups-agencies-2.md` |
+
+### Fri 2027-01-15 (5)
+
+| Type | Business | Draft |
+|---|---|---|
+| Follow-up | Prickly Pear Digital | `followups-agencies-2.md` |
+| Follow-up | Kheiri Associates | `followups-agencies-2.md` |
+| Follow-up | Everyday Media Group | `followups-agencies-2.md` |
+| Follow-up | Stagetek | `followups-agencies-2.md` |
+| Follow-up | Apex Digitech | `followups-agencies-2.md` |
 
 ## Summary
 
-- One view of every planned send. Plan A: 97 sends to Wed 2026-12-30. Plan B adds 24 result contacts on 12-07 to 12-11 and moves the rest 5 business days, to Fri 2027-01-08.
+- One view of every planned send. Plan A: 123 sends to Fri 2027-01-08. Plan B adds 24 result contacts on 12-07 to 12-11 and moves the rest 5 business days, to Fri 2027-01-15.
 - No day over 5 in either plan, no weekend or holiday sends.
 - Jilsha decides which plan by Thu 2026-12-03 (the $49 go plus a payment link or invoice).
 
