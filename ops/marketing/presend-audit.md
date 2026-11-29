@@ -94,3 +94,14 @@ Run it before each send day, after logging the previous day's sends. Any BLOCK l
 | Sunshine Family Chiropractic | info@sunshinefamilychiro.com | https://sunshinefamilychiropractic.com/ (mailto; site domain differs from email domain) | Google |
 | Burgess Chiropractic | frontdesk@burgesschiro.com | https://www.burgesschiro.com/ | Microsoft 365 |
 | Rooted Chiropractic & Wellness Center | contactus@therootedchirotx.com | https://www.therootedchirotx.com/ | Google |
+
+## Copy lint (HM-56, 2026-11-29)
+`python3 copy_lint.py`: **97 drafts linted, 0 flagged.** Each of the 40 first emails and 57 follow-ups in Plan A meets every rule:
+- a greeting;
+- 25–45 words from greeting to the question;
+- exactly one question mark;
+- no link and no price;
+- the "reply \"no\"" opt-out;
+- the Lewisville footer.
+
+Re-run it after any draft edit.
