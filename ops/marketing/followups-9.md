@@ -34,7 +34,7 @@ Reply in the 2026-11-23 thread (keep its subject, "Re: best dentist in Irving")
 
 Hi Dr. Paul,
 
-One follow-up to my Monday note. Gemini's Nov 13, 2026 answer for the best dentist in Irving, TX listed five dentists, and Meridian Dental wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best dentist in Irving, TX listed five dentists, and Meridian Dental wasn't among them.
 
 Should I send you the five names, or leave it there?
 
@@ -58,7 +58,7 @@ Reply in the 2026-11-23 thread (keep its subject, "Re: best dentist in Irving")
 
 Hi Sakina,
 
-One follow-up to my Monday note. Gemini's Nov 13, 2026 answer for the best dentist in Irving, TX listed five dentists, and Valley Ranch Family Dentistry wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best dentist in Irving, TX listed five dentists, and Valley Ranch Family Dentistry wasn't among them.
 
 Should I send you the five names, or leave it there?
 
@@ -82,7 +82,7 @@ Reply in the 2026-11-23 thread (keep its subject, "Re: best chiropractor in Irvi
 
 Hi Dr. Hill,
 
-One follow-up to my Monday note. Gemini's Nov 13, 2026 answer for the best chiropractor in Irving, TX listed five chiropractors, and Hill Chiropractic Center wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best chiropractor in Irving, TX listed five chiropractors, and Hill Chiropractic Center wasn't among them.
 
 Should I send you the five names, or leave it there?
 
@@ -106,7 +106,7 @@ Reply in the 2026-11-23 thread (keep its subject, "Re: best chiropractor in Irvi
 
 Hi Elisabeth,
 
-One follow-up to my Monday note. Gemini's Nov 13, 2026 answer for the best chiropractor in Irving, TX listed five chiropractors, and Irving Injury Center wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best chiropractor in Irving, TX listed five chiropractors, and Irving Injury Center wasn't among them.
 
 Should I send you the five names, or leave it there?
 
@@ -130,7 +130,7 @@ Reply in the 2026-11-23 thread (keep its subject, "Re: best med spa in Irving")
 
 Hi Taylor,
 
-One follow-up to my Monday note. Gemini's Nov 13, 2026 answer for the best med spa in Irving, TX listed five med spas, and Kairos Aesthetic Medicine wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best med spa in Irving, TX listed five med spas, and Kairos Aesthetic Medicine wasn't among them.
 
 Should I send you the five names, or leave it there?
 
@@ -154,7 +154,7 @@ Reply in the 2026-11-24 thread (keep its subject, "Re: best dentist in Lewisvill
 
 Hi Dr. Carl,
 
-One follow-up to my Tuesday note. Gemini's Nov 13, 2026 answer for the best dentist in Lewisville, TX listed four dentists, and your practice wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best dentist in Lewisville, TX listed four dentists, and your practice wasn't among them.
 
 Should I send you the four names, or leave it there?
 
@@ -178,7 +178,7 @@ Reply in the 2026-11-24 thread (keep its subject, "Re: best chiropractor in Lewi
 
 Hi Dr. Upchurch,
 
-One follow-up to my Tuesday note. Gemini's Nov 13, 2026 answer for the best chiropractor in Lewisville, TX listed five chiropractors, and Adjusted Life wasn't among them.
+One follow-up to my earlier note. Gemini's Nov 13, 2026 answer for the best chiropractor in Lewisville, TX listed five chiropractors, and Adjusted Life wasn't among them.
 
 Should I send you the five names, or leave it there?
 
