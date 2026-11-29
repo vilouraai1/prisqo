@@ -1,0 +1,12 @@
+Date,Type,Title,Info,Currency,Amount,Fees & Taxes,Net,Tax Details
+"January 3, 2025",Sale,Payment for Order #1001 (EXAMPLE),Order #1001,USD,$54.00,-$1.87,$52.13,--
+"January 3, 2025",Tax,Sales tax paid by buyer,Order #1001,USD,--,-$4.00,-$4.00,--
+"January 3, 2025",Fee,Transaction fee: Ceramic mug (EXAMPLE),Listing #1,USD,--,-$3.51,-$3.51,--
+"January 3, 2025",Fee,Listing fee,Listing #1,USD,--,-$0.20,-$0.20,--
+"January 10, 2025",Sale,Payment for Order #1002 (EXAMPLE),Order #1002,USD,$32.40,-$1.22,$31.18,--
+"January 10, 2025",Tax,Sales tax paid by buyer,Order #1002,USD,--,-$2.40,-$2.40,--
+"January 10, 2025",Fee,Transaction fee: Linen napkin set (EXAMPLE),Listing #2,USD,--,-$2.11,-$2.11,--
+"January 15, 2025",Refund,Refund to buyer for Order #1002 (EXAMPLE),Order #1002,USD,-$32.40,--,-$32.40,--
+"January 20, 2025",Shipping,USPS shipping label for Order #1001 (EXAMPLE),Order #1001,USD,--,-$5.25,-$5.25,--
+"January 25, 2025",Marketing,Etsy Ads (EXAMPLE),,USD,--,-$6.00,-$6.00,--
+"January 31, 2025",Deposit,Deposit to bank account (EXAMPLE),,USD,--,--,--,--
