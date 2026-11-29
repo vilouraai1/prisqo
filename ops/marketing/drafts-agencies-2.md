@@ -8,6 +8,30 @@
 - Format: cold-outreach rules. 25–45 words, no link, no price, one question, an opt-out line and the postal footer.
 - Before sending: send at most 5 a day in total across every calendar, weekdays 8–10 AM Central, and add each send to `sent-log.md`.
 
+## Address re-check (HM-54, 2026-11-29 ~12:06 PM CT)
+- **All 13 addresses were found in the live HTML of the agency's own site**, at the `source_url` in `agency-leads-1.csv`. Each domain has an MX record (looked up via dns.google). None of the 13 is in `do-not-email.md` or `sent-log.md`.
+- **Mail host, for the HM-22 rule.** If Decision 5 turns out to be Case 2, cold sends restart with Google-hosted leads only.
+  - Google-hosted (6): Media Supreme, Green Tulip, Bigfoot, Clarion, Kheiri, Everyday Media.
+  - The other 7 wait in that case.
+
+| Domain | Mail host |
+|---|---|
+| media-supreme.com | Google |
+| lamplighterwebsolutions.com | self-hosted |
+| greentulipdesign.com | Google |
+| jleemarketing.org | Hostinger |
+| bigfootbuildstudio.com | Google |
+| clarionsol.com | Google |
+| skylimitmedia.com | Microsoft 365 |
+| quantivemarketing.com | self-hosted |
+| pricklypeardigital.com | self-hosted (stableserver) |
+| kheiriassociates.com | Google |
+| everydaymediagroup.com | Google |
+| stagetek.com | self-hosted |
+| apexdigitech.com | Zoho |
+
+Re-check the morning of each send (sites change). This doesn't prove the mailbox accepts mail; only a send shows that.
+
 ### 1. Media Supreme (Lewisville): hello@media-supreme.com
 
 Hook: Home page leads with a 'Get Your Free Audit' offer for Lewisville and Flower Mound businesses. Words: 35.
