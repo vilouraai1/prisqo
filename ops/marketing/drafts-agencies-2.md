@@ -170,6 +170,23 @@ Jilsha Jose, VilouraAI
 VilouraAI, 357 E Corporate Dr, Lewisville, TX
 ```
 
+**Alt (default unless Jilsha gives the $49 go; HM-53):** the version above pitches the missed-call test, which needs the $49 go (Decision 1). Without it, send this one instead. Words: 37.
+
+```
+To: info@pricklypeardigital.com
+Subject: Quick question from Lewisville
+
+Hi Morgan,
+
+Your site promises Dallas small businesses more calls. I'm Jilsha in Lewisville; I built a report showing whether AI tools like Gemini recommend a local business. Could that be useful to send your clients' way?
+
+If this isn't relevant, reply "no" and I won't email again.
+
+Jilsha Jose, VilouraAI
+VilouraAI, 357 E Corporate Dr, Lewisville, TX
+```
+
+
 ### 10. Kheiri Associates (Frisco): info@kheiriassociates.com
 
 Hook: Frisco agency that markets dental practices only (SEO, PPC, reputation) and blogs about DFW dental marketing. Words: 35.
@@ -241,3 +258,20 @@ If this isn't relevant, reply "no" and I won't email again.
 Jilsha Jose, VilouraAI
 VilouraAI, 357 E Corporate Dr, Lewisville, TX
 ```
+
+**Alt (default unless Jilsha gives the $49 go; HM-53):** the version above pitches the missed-call test, which needs the $49 go (Decision 1). Without it, send this one instead. Words: 36.
+
+```
+To: tj@apexdigitech.com
+Subject: Quick question from Lewisville
+
+Hi there,
+
+You measure success in revenue, not rankings. I'm Jilsha in Lewisville; I built a report showing whether AI tools recommend a local practice, and who they name instead. Could that help your dental clients?
+
+If this isn't relevant, reply "no" and I won't email again.
+
+Jilsha Jose, VilouraAI
+VilouraAI, 357 E Corporate Dr, Lewisville, TX
+```
+
