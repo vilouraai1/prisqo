@@ -23,3 +23,6 @@ Run 2026-11-29 11:58 AM (America/Chicago) on main 6651191 with `python3 presend_
 
 ## Use
 Run it before each send day, after logging the previous day's sends. Any BLOCK line means skip that send and fix the file first.
+
+## Reply-1 fact check (HM-50, 2026-11-29)
+`python3 reply1_check.py`: **57 Reply-1 Gemini lists checked, 0 mismatches.** Each list matches the question, the Nov 13, 2026 date, and the names and order in `data/ai-answers.json`. "Named with X" lists leave X out. All 57 businesses in `send-master.md` have a per-lead Reply 1. Re-run it after editing any reply file or the data.
