@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  HM-41 Reddit hunt, a TEMPLATE. Runs run_daily.sh at 6:00 AM local time (the Mac must be on America/Chicago).
-  Before installing: replace REPLACE_WITH_PRISQO_CHECKOUT (2 places), and replace /Users/adhi if your home differs.
-  Install steps are in run_daily.sh. Hark does not load this job.
+  Reddit hunt, a TEMPLATE. Runs run_weekly.sh every Monday at 6:00 PM local time
+  (the Mac must be on America/Chicago so this is 6:00 PM CT, across CST/CDT).
+  Weekday 1 = Monday (0 and 7 are Sunday).
+  Before installing: replace REPLACE_WITH_PRISQO_CHECKOUT (2 places), and
+  replace /Users/adhi if your home differs.
+  Install: copy to ~/Library/LaunchAgents/ and launchctl load the copy.
 -->
 <plist version="1.0">
 <dict>
@@ -12,14 +15,16 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>REPLACE_WITH_PRISQO_CHECKOUT/ops/reddit-hunt/run_daily.sh</string>
+    <string>REPLACE_WITH_PRISQO_CHECKOUT/ops/reddit-hunt/run_weekly.sh</string>
   </array>
   <key>WorkingDirectory</key>
   <string>REPLACE_WITH_PRISQO_CHECKOUT</string>
   <key>StartCalendarInterval</key>
   <dict>
+    <key>Weekday</key>
+    <integer>1</integer>
     <key>Hour</key>
-    <integer>6</integer>
+    <integer>18</integer>
     <key>Minute</key>
     <integer>0</integer>
   </dict>

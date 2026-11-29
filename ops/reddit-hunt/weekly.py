@@ -3,7 +3,9 @@
 
 Reads out/YYYY-MM-DD-triage.md for the 7 days ending --week-ending and writes
 out/weekly-YYYY-MM-DD.md: up to three problems for Jilsha to pick from.
-Counts come only from the triage files. Python 3 stdlib only. Posts nothing.
+If no triage file exists in the window (triage skipped or no free model), falls
+back to the code-scored hunt CSV/markdown in the same window and labels the
+brief as untriaged. Python 3 stdlib only. Posts nothing.
 """
 import argparse
 import csv
@@ -119,6 +121,40 @@ def load_prescores(out_dir, day):
     return scores
 
 
+def load_hunt_posts(out_dir, days):
+    """Code-scored posts from hunt CSV files (used only when no triage exists)."""
+    posts, used = [], []
+    seen = set()
+    for d in days:
+        path = os.path.join(out_dir, d + ".csv")
+        if not os.path.exists(path):
+            continue
+        used.append(d)
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                link = norm_link(r.get("permalink") or "")
+                if not link or link in seen:
+                    continue
+                seen.add(link)
+                try:
+                    score = int(r.get("prescore") or 0)
+                except ValueError:
+                    score = 0
+                title = (r.get("title") or "").strip()
+                posts.append({
+                    "link": link,
+                    "category": "other",
+                    "problem": title,
+                    "fix": "",
+                    "reply": "",
+                    "day": d,
+                    "prescore": score,
+                    "sub": r.get("sub") or "",
+                    "from_hunt": True,
+                })
+    return posts, used
+
+
 def rank(clusters):
     def key(c):
         links = {p["link"] for p in c["posts"]}
@@ -146,13 +182,28 @@ def build(out_dir, week_end):
         posts.extend(kept)
         if kept and not any(p["problem"] for p in kept):
             appendix.append((d, raw))
+    source = "triage"
+    if not posts:
+        hunt_posts, hunt_days = load_hunt_posts(out_dir, days)
+        if hunt_posts:
+            posts = hunt_posts
+            source = "hunt"
+            skipped = [d for d in skipped if d not in hunt_days]
+
     ranked = rank(cluster(posts))[:3]
+    if source == "hunt":
+        origin = ("the code-scored hunt files (%s to %s). Triage did not run, so these "
+                  "have not passed the five checks." % (days[0], days[-1]))
+    else:
+        origin = "the triage files (%s to %s)." % (days[0], days[-1])
     lines = [
         "# Reddit hunt weekly brief, week ending %s" % week_end.isoformat(), "",
-        "A brief for Jilsha to pick one problem from. Nothing was posted. Counts come only "
-        "from the triage files (%s to %s)." % (days[0], days[-1]),
+        "A brief for Jilsha to pick one problem from. Nothing was posted. Counts come from "
+        + origin,
         "Kept posts read: %d. Problems found: %d." % (len(posts), len(rank(cluster(posts)))),
     ]
+    if source == "hunt":
+        lines.append("Source: code-scored top 20%% (triage skipped or missing).")
     if skipped:
         lines.append("Skipped (hunt file but no triage file): %s." % ", ".join(skipped))
     if missing_hunt:

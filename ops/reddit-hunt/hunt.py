@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Reddit problem-hunting engine: daily scanner (HM-41, see SPEC.md).
+"""Reddit problem-hunting engine: scanner (HM-41, see SPEC.md).
 
 Reads public Reddit /new.json for each sub in subs.txt, keeps posts from the
-last --hours that match a pain phrase, dedupes them in SQLite, pre-scores them,
-and writes the top slice to out/YYYY-MM-DD.md and .csv.
+last --hours/--days window that match a pain phrase, dedupes them in SQLite,
+pre-scores them, and writes the top slice to out/YYYY-MM-DD.md and .csv.
+
+Lookback is configurable: --hours, --days, or env REDDIT_HUNT_HOURS / REDDIT_HUNT_DAYS.
+The weekly runner uses 7 days. --pay-focus prefers posts where someone says they
+would pay to fix the problem.
 
 Python 3 standard library only. No API keys, no OAuth, no models.
 It never posts, comments, votes or sends anything.
@@ -69,6 +73,15 @@ OWNER_HINTS = [
 ]
 
 DOLLAR_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?")
+
+# Willingness-to-pay phrases (used with --pay-focus / REDDIT_HUNT_PAY_FOCUS).
+PAY_PHRASES = [
+    "i'd pay for", "i would pay for", "i would pay someone", "i'll pay", "i will pay",
+    "willing to pay", "happy to pay", "happily pay", "pay someone to", "paying for a",
+    "paying someone", "worth paying", "budget for", "will pay for", "would pay to",
+    "anyone i can pay", "paid tool", "paid app", "i'd pay someone", "id pay for",
+]
+PAY_BONUS = 8
 CSV_COLS = ["rank", "id", "sub", "created_utc", "prescore", "pain_hits", "money_hits",
             "author", "title", "permalink"]
 
@@ -283,12 +296,13 @@ class RedditClient:
         return status, body
 
 
-def fetch_sub(client, sub, now_ts, hours, limit=100):
-    """Return (posts, error_or_None). At most MAX_PAGES requests per sub."""
+def fetch_sub(client, sub, now_ts, hours, limit=100, max_pages=MAX_PAGES):
+    """Return (posts, error_or_None). At most max_pages requests per sub."""
+    pages = max(1, int(max_pages))
     base = "https://www.reddit.com/r/%s/new.json" % urllib.parse.quote(sub)
     params = {"limit": str(limit)}
     posts = []
-    for page in range(MAX_PAGES):
+    for page in range(pages):
         url = base + "?" + urllib.parse.urlencode(params)
         status, body = client.get(url)
         if status != 200:
@@ -318,7 +332,11 @@ def open_db(path):
     return con
 
 
-def process(con, sub_posts, now, hours, phrases, top_frac=0.2):
+def pay_hits(text, phrases=None):
+    return match_pain(text, phrases or PAY_PHRASES)
+
+
+def process(con, sub_posts, now, hours, phrases, top_frac=0.2, pay_focus=False):
     """sub_posts: list of (sub, raw_post). Returns (candidates_count, emitted_rows)."""
     today = to_ct(now).date().isoformat()
     now_ts = now.timestamp()
@@ -335,6 +353,15 @@ def process(con, sub_posts, now, hours, phrases, top_frac=0.2):
         selftext = p.get("selftext") or ""
         flair = p.get("link_flair_text") or ""
         score, pain, money = prescore(title, selftext, flair, phrases)
+        blob = title + "\n" + selftext
+        pays = pay_hits(blob) if pay_focus else []
+        if pay_focus:
+            # Also treat pay-intent lines as pain so they can enter the candidate set.
+            for ph in pays:
+                if ph not in pain:
+                    pain.append(ph)
+            if pays:
+                score += PAY_BONUS
         if pid in known:
             con.execute("UPDATE posts SET last_seen=?, prescore=?, pain_hits=?, money_hits=?, "
                         "selftext=? WHERE id=?",
@@ -418,20 +445,66 @@ def render(day, now, hours, ok, skipped, n_cand, rows):
 
 # ---------- main ----------
 
+def _env(name):
+    v = os.environ.get(name)
+    return v.strip() if v and v.strip() else None
+
+
+def default_hours():
+    h = _env("REDDIT_HUNT_HOURS")
+    if h is not None:
+        return float(h)
+    d = _env("REDDIT_HUNT_DAYS")
+    if d is not None:
+        return float(d) * 24.0
+    return 24.0
+
+
+def default_max_pages():
+    v = _env("REDDIT_HUNT_MAX_PAGES")
+    return int(v) if v is not None else MAX_PAGES
+
+
+def default_pay_focus():
+    v = (_env("REDDIT_HUNT_PAY_FOCUS") or "").lower()
+    return v in ("1", "true", "yes", "on")
+
+
 def build_args(argv=None):
-    a = argparse.ArgumentParser(description="Daily Reddit pain scan (public JSON; posts nothing).")
+    a = argparse.ArgumentParser(description="Reddit pain scan (public JSON; posts nothing).")
     a.add_argument("--subs-file", default=os.path.join(HERE, "subs.txt"))
     a.add_argument("--phrases-file", default=None)
     a.add_argument("--db", default="~/kiwi-work/reddit-hunt/hunt.db")
     a.add_argument("--out-dir", default="~/kiwi-work/reddit-hunt/out")
-    a.add_argument("--hours", type=float, default=24)
+    a.add_argument("--hours", type=float, default=None,
+                   help="lookback in hours (default 24, or REDDIT_HUNT_HOURS / REDDIT_HUNT_DAYS)")
+    a.add_argument("--days", type=float, default=None,
+                   help="lookback in days; used if --hours is omitted (7 = one week)")
     a.add_argument("--limit", type=int, default=100)
     a.add_argument("--sleep", type=float, default=2)
     a.add_argument("--top-frac", type=float, default=0.2)
+    a.add_argument("--max-pages", type=int, default=None,
+                   help="max /new.json pages per sub (default 2, or REDDIT_HUNT_MAX_PAGES)")
+    a.add_argument("--pay-focus", action="store_true", default=None,
+                   help="prefer posts that say they would pay to fix the problem")
+    a.add_argument("--no-pay-focus", action="store_true",
+                   help="disable pay-focus even if REDDIT_HUNT_PAY_FOCUS is set")
     a.add_argument("--user-agent", default=DEFAULT_UA)
     a.add_argument("--date", default=None, help="pin 'now' (ISO 8601; naive = America/Chicago)")
     a.add_argument("--dry-run", action="store_true")
     args = a.parse_args(argv)
+    if args.hours is not None:
+        hours = args.hours
+    elif args.days is not None:
+        hours = args.days * 24.0
+    else:
+        hours = default_hours()
+    args.hours = hours
+    args.max_pages = default_max_pages() if args.max_pages is None else max(1, int(args.max_pages))
+    if args.no_pay_focus:
+        args.pay_focus = False
+    elif args.pay_focus is None:
+        args.pay_focus = default_pay_focus()
     args.db = os.path.expanduser(args.db)
     args.out_dir = os.path.expanduser(args.out_dir)
     args.sleep = max(args.sleep, 2.0)
@@ -464,7 +537,8 @@ def run(args, client=None):
     client = client or RedditClient(args.user_agent, args.sleep)
     all_posts, skipped, ok = [], [], 0
     for sub in subs:
-        posts, err = fetch_sub(client, sub, now.timestamp(), args.hours, args.limit)
+        posts, err = fetch_sub(client, sub, now.timestamp(), args.hours, args.limit,
+                               max_pages=args.max_pages)
         if err:
             skipped.append((sub, err))
             log("skip r/%s: %s" % (sub, err))
@@ -473,7 +547,8 @@ def run(args, client=None):
         all_posts.extend((sub, p) for p in posts)
     con = open_db(args.db)
     try:
-        n, rows = process(con, all_posts, now, args.hours, phrases, args.top_frac)
+        n, rows = process(con, all_posts, now, args.hours, phrases, args.top_frac,
+                          pay_focus=args.pay_focus)
     finally:
         con.close()
     day = to_ct(now).date().isoformat()

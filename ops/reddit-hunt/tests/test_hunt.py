@@ -242,5 +242,57 @@ class TestHttp(unittest.TestCase):
         self.assertIn("after=t3_next", calls[1])
 
 
+class TestLookbackAndPayFocus(unittest.TestCase):
+    def test_days_flag_sets_hours(self):
+        args = hunt.build_args(["--days", "7"])
+        self.assertEqual(args.hours, 168)
+
+    def test_hours_wins_over_days(self):
+        args = hunt.build_args(["--days", "7", "--hours", "24"])
+        self.assertEqual(args.hours, 24)
+
+    def test_env_hours_and_days(self):
+        old = {k: os.environ.get(k) for k in ("REDDIT_HUNT_HOURS", "REDDIT_HUNT_DAYS")}
+        try:
+            os.environ.pop("REDDIT_HUNT_HOURS", None)
+            os.environ["REDDIT_HUNT_DAYS"] = "7"
+            self.assertEqual(hunt.build_args([]).hours, 168)
+            os.environ["REDDIT_HUNT_HOURS"] = "48"
+            self.assertEqual(hunt.build_args([]).hours, 48)
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+    def test_pay_focus_bonus(self):
+        now = hunt.parse_now(NOW)
+        con = hunt.open_db(":memory:")
+        n, rows = hunt.process(con, fixture_posts(), now, 24, hunt.load_phrases(), pay_focus=True)
+        by = {r["id"]: r for r in rows}
+        # aaa8 is not always emitted (top-k may pick only 1 of 4), so inspect the db
+        score = con.execute("SELECT prescore FROM posts WHERE id='aaa8'").fetchone()[0]
+        self.assertEqual(score, 5 + hunt.PAY_BONUS)
+        score1 = con.execute("SELECT prescore FROM posts WHERE id='aaa1'").fetchone()[0]
+        self.assertEqual(score1, 7)  # no pay-intent phrase, no bonus
+
+    def test_max_pages_above_default(self):
+        now = hunt.parse_now(NOW).timestamp()
+        page = json.loads(body())
+        page["data"]["after"] = "t3_next"
+        for ch in page["data"]["children"]:
+            ch["data"]["created_utc"] = now - 3600
+        raw = json.dumps(page).encode()
+        calls = []
+        def op(req, timeout=None):
+            calls.append(req.full_url)
+            return Resp(raw)
+        c = hunt.RedditClient(opener=op, sleep=lambda s: None)
+        posts, err = hunt.fetch_sub(c, "x", now, 24, max_pages=3)
+        self.assertIsNone(err)
+        self.assertEqual(len(calls), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
