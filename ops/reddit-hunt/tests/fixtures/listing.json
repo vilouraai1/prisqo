@@ -1,0 +1,170 @@
+{
+ "kind": "Listing",
+ "data": {
+  "after": null,
+  "children": [
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa1",
+     "name": "t3_aaa1",
+     "subreddit": "smallbusiness",
+     "title": "I run a cleaning company: is there a tool for this?",
+     "selftext": "My spreadsheet of 12 clients is a mess.",
+     "author": "user_aaa1",
+     "created_utc": 1795946400.0,
+     "permalink": "/r/smallbusiness/comments/aaa1/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa2",
+     "name": "t3_aaa2",
+     "subreddit": "smallbusiness",
+     "title": "Frustrated with my email inbox",
+     "selftext": "Any ideas?",
+     "author": "user_aaa2",
+     "created_utc": 1795942800.0,
+     "permalink": "/r/smallbusiness/comments/aaa2/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa3",
+     "name": "t3_aaa3",
+     "subreddit": "smallbusiness",
+     "title": "Is there an app for invoices",
+     "selftext": "old post",
+     "author": "user_aaa3",
+     "created_utc": 1795780800.0,
+     "permalink": "/r/smallbusiness/comments/aaa3/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa4",
+     "name": "t3_aaa4",
+     "subreddit": "smallbusiness",
+     "title": "Weekly thread: is there a tool you love?",
+     "selftext": "",
+     "author": "user_aaa4",
+     "created_utc": 1795950000.0,
+     "permalink": "/r/smallbusiness/comments/aaa4/x/",
+     "is_self": true,
+     "stickied": true,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa5",
+     "name": "t3_aaa5",
+     "subreddit": "smallbusiness",
+     "title": "is there a tool for this (nsfw)",
+     "selftext": "",
+     "author": "user_aaa5",
+     "created_utc": 1795950000.0,
+     "permalink": "/r/smallbusiness/comments/aaa5/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": true,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa6",
+     "name": "t3_aaa6",
+     "subreddit": "smallbusiness",
+     "title": "Spending hours on scheduling",
+     "selftext": "already seen",
+     "author": "user_aaa6",
+     "created_utc": 1795939200.0,
+     "permalink": "/r/smallbusiness/comments/aaa6/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa7",
+     "name": "t3_aaa7",
+     "subreddit": "smallbusiness",
+     "title": "Just opened my bakery!",
+     "selftext": "So happy",
+     "author": "user_aaa7",
+     "created_utc": 1795935600.0,
+     "permalink": "/r/smallbusiness/comments/aaa7/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa8",
+     "name": "t3_aaa8",
+     "subreddit": "smallbusiness",
+     "title": "I\u2019d pay for a fix",
+     "selftext": "Quoted $500 last month.",
+     "author": "user_aaa8",
+     "created_utc": 1795932000.0,
+     "permalink": "/r/smallbusiness/comments/aaa8/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   },
+   {
+    "kind": "t3",
+    "data": {
+     "id": "aaa9",
+     "name": "t3_aaa9",
+     "subreddit": "smallbusiness",
+     "title": "[deleted]",
+     "selftext": "",
+     "author": "[deleted]",
+     "created_utc": 1795950000.0,
+     "permalink": "/r/smallbusiness/comments/aaa9/x/",
+     "is_self": true,
+     "stickied": false,
+     "over_18": false,
+     "removed_by_category": null,
+     "link_flair_text": null
+    }
+   }
+  ]
+ }
+}

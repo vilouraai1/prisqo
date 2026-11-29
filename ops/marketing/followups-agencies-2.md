@@ -13,15 +13,15 @@
 
 ### 1. Media Supreme: hello@media-supreme.com
 
-Words: 38.
+Words: 41.
 
 ```
 To: hello@media-supreme.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi there,
 
-Following up on my note about adding an AI check to your free audits. Business owners now ask ChatGPT who to hire, and most never check the answer. Would one sample report on a client be worth seeing?
+Following up on my note about adding an AI check to your free audits. More owners now ask ChatGPT who to hire, and few have seen what it says about them. Would one sample report on a client be worth seeing?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -35,7 +35,7 @@ Words: 35.
 
 ```
 To: hello@lamplighterwebsolutions.com
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi there,
 
@@ -49,15 +49,15 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 3. Green Tulip: oh-hey@greentulipdesign.com
 
-Words: 37.
+Words: 35.
 
 ```
 To: oh-hey@greentulipdesign.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi there,
 
-Following up on my note from last week. For small service businesses, a missing AI recommendation is easy to fix once they can see it. Would one sample report on a Denton client be worth a look?
+Following up on my earlier note. For small service businesses, a missing AI recommendation is easy to fix once they can see it. Would one sample report on a Denton client be worth a look?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -71,7 +71,7 @@ Words: 36.
 
 ```
 To: joseph@jleemarketing.org
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi Joseph,
 
@@ -89,7 +89,7 @@ Words: 32.
 
 ```
 To: justin@bigfootbuildstudio.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi Justin,
 
@@ -107,7 +107,7 @@ Words: 34.
 
 ```
 To: stanw@clarionsol.com
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi Stan,
 
@@ -121,15 +121,15 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 7. Sky Limit Media: office@skylimitmedia.com
 
-Words: 36.
+Words: 34.
 
 ```
 To: office@skylimitmedia.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi there,
 
-Following up on my note from last week. Your AI search clients will want proof of change, and a dated snapshot of what AI says gives you a starting point. Would one sample report be useful?
+Following up on my earlier note. Your AI search clients will want proof of change, and a dated snapshot of what AI says gives you a starting point. Would one sample report be useful?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -139,15 +139,15 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 8. Quantive Marketing: info@quantivemarketing.com
 
-Words: 36.
+Words: 32.
 
 ```
 To: info@quantivemarketing.com
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi there,
 
-Following up on my note about your free audit. Auto shops and clinics rarely know whether AI recommends them, and seeing it tends to start the conversation. Would a sample report on one Frisco business help?
+Following up on my note about your free audit. Seeing whether AI recommends an auto shop or clinic can start a useful conversation. Would a sample report on one Frisco business help?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -157,15 +157,15 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 9. Prickly Pear Digital: info@pricklypeardigital.com
 
-Words: 32.
+Words: 34.
 
 ```
 To: info@pricklypeardigital.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi Morgan,
 
-Following up on my note about calls. When AI names a competitor, that's a call your client never gets. Would a free sample check on one of your Dallas clients be useful?
+Following up on my note about calls. When AI names a competitor instead, your client may never hear about that customer. Would a free sample check on one of your Dallas clients be useful?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -175,15 +175,15 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 10. Kheiri Associates: info@kheiriassociates.com
 
-Words: 38.
+Words: 35.
 
 ```
 To: info@kheiriassociates.com
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi there,
 
-Following up on my note about dental practices. In my checks, AI named only a few practices per DFW city, and most were left out. Would a sample report on one of your dental clients be worth seeing?
+Following up on my note about dental practices. On Nov 13, 2026 I checked Gemini's "best dentist" answers in several DFW cities. Would a sample report on one of your dental clients be worth seeing?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -197,7 +197,7 @@ Words: 35.
 
 ```
 To: info@everydaymediagroup.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi there,
 
@@ -215,7 +215,7 @@ Words: 35.
 
 ```
 To: info@stagetek.com
-Subject: Re: [first email's subject]
+Subject: Re: AI answers for your clients
 
 Hi there,
 
@@ -233,7 +233,7 @@ Words: 31.
 
 ```
 To: tj@apexdigitech.com
-Subject: Re: [first email's subject]
+Subject: Re: Quick question from Lewisville
 
 Hi TJ,
 

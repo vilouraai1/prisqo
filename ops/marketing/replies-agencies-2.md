@@ -86,7 +86,7 @@ Each line comes from the hook in `agency-leads-1.csv`. Re-open the agency's page
 - **#7 Sky Limit Media:** It gives your AI Search Optimization service a starting snapshot for each client.
 - **#8 Quantive Marketing:** It could sit next to your free audit for auto shops, home services and clinics.
 - **#9 Prickly Pear Digital:** It shows where a client is missing calls from AI answers, which fits your "more calls" promise.
-- **#10 Kheiri Associates:** In our November checks of "best dentist" answers across several DFW cities, most practices weren't named, so dental clients are a natural fit.
+- **#10 Kheiri Associates:** We checked Gemini's "best dentist" answers in several DFW cities on Nov 13, 2026, so dental clients are a natural fit for a sample.
 - **#11 Everyday Media Group:** It shows a client exactly what AI assistants say about them, the point your Keller page makes.
 - **#12 Stagetek:** It's written in plain English, so it fits next to your monthly reporting.
 - **#13 Apex Digitech:** It's a fast way to show a dental or medical client where AI sends their patients instead.

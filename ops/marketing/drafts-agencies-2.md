@@ -28,7 +28,7 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 2. Lamplighter Web Solutions (Flower Mound): hello@lamplighterwebsolutions.com
 
-Hook: Offers review management (keeping listings correct and responding to reviews) alongside web design. Words: 38.
+Hook: Offers review management (keeping listings correct and responding to reviews) alongside web design. Words: 39.
 
 ```
 To: hello@lamplighterwebsolutions.com
@@ -36,7 +36,7 @@ Subject: AI answers for your clients
 
 Hi there,
 
-You already manage listings and reviews for Flower Mound clients. I'm Jilsha in Lewisville; I built a report showing which businesses AI tools name, and the sources they lean on, often reviews. Would your clients find that useful?
+Your site lists review and listings work for Flower Mound businesses. I'm Jilsha in Lewisville; I built a report showing which businesses AI tools name, and the sources they lean on, often reviews. Would your clients find that useful?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -88,7 +88,7 @@ Hook: Founder-led studio selling ChatGPT and AI search visibility (GEO) to Dento
 To: justin@bigfootbuildstudio.com
 Subject: Quick question from Lewisville
 
-Hi Justin,
+Hi there,
 
 You sell ChatGPT visibility to Denton clinics and contractors. I'm Jilsha in Lewisville; I built a quick report showing a business where AI names it, or who it names instead. Useful as a before-and-after for your clients?
 
@@ -106,7 +106,7 @@ Hook: Veteran-owned McKinney agency that just added Answer Engine Optimization (
 To: stanw@clarionsol.com
 Subject: AI answers for your clients
 
-Hi Stan,
+Hi there,
 
 I saw Answer Engine Optimization is new on Clarion's list. I'm Jilsha in Lewisville; I built a report showing whether AI tools recommend a local business and who they name instead. Would a sample help you pitch it?
 
@@ -136,7 +136,7 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 8. Quantive Marketing (Frisco): info@quantivemarketing.com
 
-Hook: Frisco Google Partner focused on auto repair, home services and healthcare clinics; offers a free audit. Words: 37.
+Hook: Frisco Google Partner focused on auto repair, home services and healthcare clinics; offers a free audit. Words: 32.
 
 ```
 To: info@quantivemarketing.com
@@ -144,7 +144,7 @@ Subject: AI answers for your clients
 
 Hi there,
 
-Your free audit targets auto shops, home services and clinics. I'm Jilsha in Lewisville; I built a report showing whether AI tools recommend a local business, which those owners rarely check. Would it fit alongside your audit?
+Your free audit targets auto shops, home services and clinics. I'm Jilsha in Lewisville; I built a report showing whether AI tools recommend a local business. Would it fit alongside your audit?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -172,7 +172,7 @@ VilouraAI, 357 E Corporate Dr, Lewisville, TX
 
 ### 10. Kheiri Associates (Frisco): info@kheiriassociates.com
 
-Hook: Frisco agency that markets dental practices only (SEO, PPC, reputation) and blogs about DFW dental marketing. Words: 36.
+Hook: Frisco agency that markets dental practices only (SEO, PPC, reputation) and blogs about DFW dental marketing. Words: 35.
 
 ```
 To: info@kheiriassociates.com
@@ -180,7 +180,7 @@ Subject: AI answers for your clients
 
 Hi there,
 
-You market DFW dental practices only. I'm Jilsha in Lewisville; I checked AI answers for "best dentist" in several DFW cities, and most practices weren't named. Would a report like that help with your dental clients?
+You market DFW dental practices only. I'm Jilsha in Lewisville; on Nov 13, 2026 I checked Gemini's answers for "best dentist" in several DFW cities. Would a report like that help with your dental clients?
 
 If this isn't relevant, reply "no" and I won't email again.
 
@@ -232,7 +232,7 @@ Hook: Dallas lead-gen agency for service businesses that 'measure success in rev
 To: tj@apexdigitech.com
 Subject: Quick question from Lewisville
 
-Hi TJ,
+Hi there,
 
 You measure success in revenue, not rankings. I'm Jilsha in Lewisville; I test whether local practices actually answer new-patient calls, and missed calls are where revenue leaks. Could that help your dental clients?
 
