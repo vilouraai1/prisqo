@@ -1,0 +1,7 @@
+Date,Type,Title,Info,Currency,Amount,Fees & Taxes,Net,Tax Details
+"February 7, 2025",Sale,Payment for Order #1003 (EXAMPLE),Order #1003,USD,$75.60,-$2.52,$73.08,--
+"February 7, 2025",Tax,Sales tax paid by buyer,Order #1003,USD,--,-$5.60,-$5.60,--
+"February 7, 2025",Fee,Transaction fee: Ceramic mug x2 (EXAMPLE),Listing #1,USD,--,-$4.91,-$4.91,--
+"February 7, 2025",Fee,Listing fee,Listing #1,USD,--,-$0.20,-$0.20,--
+"February 12, 2025",Fee,Listing fee,Listing #3,USD,--,-$0.20,-$0.20,--
+"February 14, 2025",Shipping,USPS shipping label for Order #1003 (EXAMPLE),Order #1003,USD,--,-$6.10,-$6.10,--
