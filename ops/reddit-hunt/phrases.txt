@@ -1,0 +1,56 @@
+# Pain phrases for hunt.py (SPEC.md section 7). Case-insensitive substrings; curly apostrophes count as '.
+is there a tool
+is there an app
+is there software
+how do i automate
+i'd pay for
+i would pay for
+i would pay someone
+frustrated with
+anyone know how to fix
+anyone know a way to
+waste hours
+wasting hours
+spend hours
+spending hours
+losing customers
+losing clients
+losing money
+looking for a tool
+looking for software
+recommend a tool
+recommend software
+need a better way
+need to automate
+automate this
+automate my
+too time consuming
+takes forever
+drowning in
+can't keep up
+cannot keep up
+missed calls
+missing calls
+miss calls
+no-shows
+no shows
+not showing up on google
+google doesn't show
+google business
+more reviews
+reply to reviews
+inventory nightmare
+spreadsheet
+follow up with leads
+follow up on leads
+overpaying for
+cheaper alternative
+what crm
+booking system
+scheduling system
+stuck doing
+hate doing
+manual process
+copy and paste
+hours a week on
+hours a day on
