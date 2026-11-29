@@ -14,6 +14,37 @@ No eligible Hark item was left after HM-26. The send calendar (`send-calendar-hm
 - After sending, log "follow-up sent <date>" in `sent-log.md`. Until then: "follow-up drafted 2026-11-25".
 - Not included: HM-20 #1–3 (5.7.1 rejects), #4–5 (follow-ups in `followups-9.md`), and the 10 held by HM-22 (#9, #11, #15, #18, #19, #21, #28, #32, #33, #34). Draft theirs only if they are ever sent.
 
+
+## Hold check (HM-47, 2026-11-29)
+Each follow-up was mapped by business name to its HM-20 number (`HM-20-personalized-drafts.md`). None of the 24 is an HM-22 hold (#9, #11, #15, #18, #19, #21, #28, #32, #33, #34), a 5.7.1 reject (#1 to #3), or a `followups-9.md` lead (#4, #5). Together: 24 + 10 + 5 = all 39 HM-20 leads, with no overlap. This file's numbers are its own, not HM-20's.
+
+| Follow-up # | Business | HM-20 # |
+|---|---|---|
+| 1 | Koala-T Heating & Air | 7 |
+| 2 | Prime AC & Heat | 8 |
+| 3 | FlowMo Plumbing | 10 |
+| 4 | Core Chiropractic | 12 |
+| 5 | Lighthouse Chiropractic | 13 |
+| 6 | GT Family Dentistry | 14 |
+| 7 | Forward Health & Wellness | 20 |
+| 8 | White Lotus Dental | 23 |
+| 9 | Elisum Medspa | 24 |
+| 10 | novera Med SPA | 27 |
+| 11 | Flow State Chiropractic | 29 |
+| 12 | Firm Foundation Wellness Center | 30 |
+| 13 | Top Flow Plumbing | 35 |
+| 14 | Red Ladder Roofing | 38 |
+| 15 | 423 Roofing and Construction | 39 |
+| 16 | INSPINE Wellness | 6 |
+| 17 | Flink Family Dentistry | 16 |
+| 18 | Pillar Chiropractic | 17 |
+| 19 | Renew Family Dentistry | 22 |
+| 20 | LV Skin Aesthetics | 25 |
+| 21 | AestheticFx | 26 |
+| 22 | Grace Chiropractic & Wellness | 31 |
+| 23 | The Cooling King LLC | 36 |
+| 24 | All Source Plumbing | 37 |
+
 ## Send plan (if every first email goes out on the calendar)
 - **Tue 2026-12-08**: #1 Koala-T Heating & Air, #2 Prime AC & Heat, #3 FlowMo Plumbing (3)
 - **Thu 2026-12-10**: #4 Core Chiropractic (1)
