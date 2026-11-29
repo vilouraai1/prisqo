@@ -34,4 +34,9 @@ Run it before each send day, after logging the previous day's sends. Any BLOCK l
   - $19 one-time, 6 buyer-style questions, 0–100 score, who AI names instead, cited sources, every prompt and answer: all match.
   - The live page shows the 14-day refund ("email us within 14 days and we'll refund you in full"), which Reply 2's refund sentence matches.
   - The `JILSHA-APPROVE` marker on that line is still open (Decision 3). If she drops the refund, remove it from Reply 2 the same day.
-- Not checked: whether the live free-check returns the same Nov 13 answer the reply quotes. Spot-check one before sending.
+- The live free-check answer was checked in HM-52 (below).
+
+## Live free-check vs Reply 1 (HM-52, 2026-11-29 ~12:03 PM CT)
+- `free-check.js` looks up the snapshot in `/data/ai-answers.json` by the prefilled `category` and `city`.
+- `https://prisqo.vilouraai.com/data/ai-answers.json` is **byte-identical** to the repo `data/ai-answers.json` (`cmp` clean), which HM-50 checked the 57 Reply 1 lists against. So each Reply 1 link shows the list the reply quotes.
+- Re-run if `data/ai-answers.json` changes: `curl -s https://prisqo.vilouraai.com/data/ai-answers.json | cmp - ../../data/ai-answers.json`
