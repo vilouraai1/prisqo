@@ -237,7 +237,7 @@ describe("handleAiCheck rate limit", () => {
       );
       const counterKeys = [...cache.store.keys()].filter((k) => k.includes(`rl-${CACHE_VERSION}`));
       assert.equal(counterKeys.length, 1);
-      assert.ok(counterKeys[0].includes("v2"));
+      assert.ok(counterKeys[0].includes(`rl-${CACHE_VERSION}/`));
     } finally {
       uninstallFakeCaches();
     }
@@ -288,7 +288,7 @@ describe("handleAiCheck rate limit", () => {
       assert.equal(parseInt(cache.store.get(counterKey).body, 10), 1);
       const resultKeys = [...cache.store.keys()].filter((k) => k.includes(`res-${CACHE_VERSION}`));
       assert.equal(resultKeys.length, 1);
-      assert.ok(resultKeys[0].includes("v2"));
+      assert.ok(resultKeys[0].includes(`res-${CACHE_VERSION}/`));
     } finally {
       uninstallFakeCaches();
     }
@@ -323,8 +323,8 @@ describe("handleAiCheck rate limit", () => {
     }
   });
 
-  it("exports CACHE_VERSION v2 and DAILY_LIMIT 10", () => {
-    assert.equal(CACHE_VERSION, "v2");
+  it("exports CACHE_VERSION v3 and DAILY_LIMIT 10", () => {
+    assert.equal(CACHE_VERSION, "v3");
     assert.equal(DAILY_LIMIT, 10);
   });
 });

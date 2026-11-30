@@ -15,7 +15,7 @@ export const PROMPTS = [
 export const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
 export const DAILY_LIMIT = 10;
-export const CACHE_VERSION = "v2";
+export const CACHE_VERSION = "v3";
 
 const SYS =
   "You are a helpful local recommendations assistant. Answer the question by naming specific real businesses. Reply ONLY with a numbered list of up to 5 business names, one per line, no descriptions. If you do not know real businesses there, reply exactly: UNKNOWN";
