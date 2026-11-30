@@ -8,6 +8,9 @@
 //   indexable: no robots-exclusion header is set here, and the
 //   pages carry no robots-exclusion meta (except 404 and the
 //   weekly-report preview).
+// - GET /ai-check, GET /ai-check.html -> aiCheckPage() from ai-check.js
+// - POST /api/ai-check -> handleAiCheck() from ai-check.js
+//   (uses AI + AI_CHECK_LIMIT bindings; Cache API for caps; no KV)
 // - POST /api/check, POST /api/step/:jobId, GET /api/report/:id,
 //   GET /api/spend, POST /api/create-checkout-session ->
 //   forwarded to the engine at ENGINE_URL,
@@ -24,16 +27,29 @@
 //     Set it on BOTH Workers to the same value.
 // Vars (wrangler.toml):
 //   ENGINE_URL — default https://prisqo-api.vilouraai.com
-// Binding: ASSETS (static site). If ASSETS is not bound, static
+// Bindings: ASSETS (static site); AI (Workers AI); AI_CHECK_LIMIT
+//   (rate limit for /api/ai-check). If ASSETS is not bound, static
 // paths return 503 and /api/* still works.
 //
 // This file holds no secrets and sends no email. It proxies the
 // Stripe Checkout session creation to the engine (the browser never
 // sees a Stripe key); payment verification lives on the engine.
 
+import { handleAiCheck, aiCheckPage } from "./ai-check.js";
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (request.method === "POST" && url.pathname === "/api/ai-check") {
+      return handleAiCheck(request, env, ctx);
+    }
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/ai-check" || url.pathname === "/ai-check.html")
+    ) {
+      return aiCheckPage();
+    }
 
     if (url.pathname.startsWith("/api/")) {
       return proxyToEngine(request, env, url);
