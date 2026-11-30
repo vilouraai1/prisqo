@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   PROMPTS,
   MODEL,
+  DAILY_LIMIT,
+  CACHE_VERSION,
   handleAiCheck,
   aiCheckPage,
   parseNames,
@@ -19,6 +21,53 @@ function req(body, headers = {}) {
 
 async function readJson(res) {
   return { status: res.status, body: await res.json() };
+}
+
+function makeMemoryCache() {
+  const store = new Map();
+  return {
+    store,
+    async match(key) {
+      const url = typeof key === "string" ? key : key.url;
+      const val = store.get(url);
+      if (!val) return undefined;
+      return new Response(val.body, { headers: val.headers });
+    },
+    async put(key, response) {
+      const url = typeof key === "string" ? key : key.url;
+      const headers = {};
+      response.headers.forEach((v, k) => {
+        headers[k] = v;
+      });
+      store.set(url, { body: await response.text(), headers });
+    },
+  };
+}
+
+function installFakeCaches() {
+  const cache = makeMemoryCache();
+  globalThis.caches = { default: cache };
+  return cache;
+}
+
+function uninstallFakeCaches() {
+  delete globalThis.caches;
+}
+
+function okAiEnv(extra = {}) {
+  return {
+    AI_CHECK_LIMIT: {
+      async limit() {
+        return { success: true };
+      },
+    },
+    AI: {
+      async run() {
+        return { response: "1. Test Biz" };
+      },
+    },
+    ...extra,
+  };
 }
 
 describe("PROMPTS and MODEL", () => {
@@ -120,10 +169,163 @@ describe("handleAiCheck rate limit", () => {
       },
     };
     const r = await readJson(
-      await handleAiCheck(req({ category: "dentist", city: "Plano" }), env),
+      await handleAiCheck(
+        req({ category: "dentist", city: "Plano" }, { "CF-Connecting-IP": "1.2.3.4" }),
+        env,
+      ),
     );
     assert.equal(r.status, 429);
-    assert.match(r.body.error, /Too many checks/);
+    assert.equal(
+      r.body.error,
+      "Too many checks in a minute. Please wait a minute and try again.",
+    );
+  });
+
+  it("skips limiter and daily counter when CF-Connecting-IP missing", async () => {
+    const cache = installFakeCaches();
+    let limitCalls = 0;
+    const env = {
+      AI_CHECK_LIMIT: {
+        async limit() {
+          limitCalls += 1;
+          return { success: true };
+        },
+      },
+      AI: {
+        async run() {
+          return { response: "1. Test Biz" };
+        },
+      },
+    };
+    try {
+      const r = await readJson(
+        await handleAiCheck(req({ category: "dentist", city: "Plano" }), env),
+      );
+      assert.equal(r.status, 200);
+      assert.equal(limitCalls, 0);
+      const counterKeys = [...cache.store.keys()].filter((k) => k.includes("/rl-"));
+      assert.equal(counterKeys.length, 0);
+    } finally {
+      uninstallFakeCaches();
+    }
+  });
+
+  it("returns 429 on 11th distinct-city miss; first 10 are 200", async () => {
+    const cache = installFakeCaches();
+    const env = okAiEnv();
+    const ipHeaders = { "CF-Connecting-IP": "9.9.9.9" };
+    try {
+      for (let i = 0; i < DAILY_LIMIT; i++) {
+        const r = await readJson(
+          await handleAiCheck(
+            req({ category: "dentist", city: `City${i}` }, ipHeaders),
+            env,
+          ),
+        );
+        assert.equal(r.status, 200, `expected 200 for check ${i + 1}`);
+      }
+      const r11 = await readJson(
+        await handleAiCheck(
+          req({ category: "dentist", city: "CityOverflow" }, ipHeaders),
+          env,
+        ),
+      );
+      assert.equal(r11.status, 429);
+      assert.equal(
+        r11.body.error,
+        `You've used today's ${DAILY_LIMIT} free checks. Please try again tomorrow.`,
+      );
+      const counterKeys = [...cache.store.keys()].filter((k) => k.includes(`rl-${CACHE_VERSION}`));
+      assert.equal(counterKeys.length, 1);
+      assert.ok(counterKeys[0].includes("v2"));
+    } finally {
+      uninstallFakeCaches();
+    }
+  });
+
+  it("cache hits do not increment daily counter", async () => {
+    const cache = installFakeCaches();
+    let runCount = 0;
+    const env = {
+      AI_CHECK_LIMIT: {
+        async limit() {
+          return { success: true };
+        },
+      },
+      AI: {
+        async run() {
+          runCount += 1;
+          return { response: "1. Cached Biz" };
+        },
+      },
+    };
+    const ipHeaders = { "CF-Connecting-IP": "8.8.8.8" };
+    try {
+      const first = await readJson(
+        await handleAiCheck(
+          req({ category: "dentist", city: "Plano" }, ipHeaders),
+          env,
+        ),
+      );
+      assert.equal(first.status, 200);
+      assert.equal(runCount, 5);
+      const counterKey = [...cache.store.keys()].find((k) => k.includes(`rl-${CACHE_VERSION}`));
+      assert.ok(counterKey);
+      const countAfterFirst = parseInt(cache.store.get(counterKey).body, 10);
+      assert.equal(countAfterFirst, 1);
+
+      for (let i = 0; i < 15; i++) {
+        const r = await readJson(
+          await handleAiCheck(
+            req({ category: "dentist", city: "Plano" }, ipHeaders),
+            env,
+          ),
+        );
+        assert.equal(r.status, 200);
+        assert.equal(r.body.cached, true);
+      }
+      assert.equal(runCount, 5);
+      assert.equal(parseInt(cache.store.get(counterKey).body, 10), 1);
+      const resultKeys = [...cache.store.keys()].filter((k) => k.includes(`res-${CACHE_VERSION}`));
+      assert.equal(resultKeys.length, 1);
+      assert.ok(resultKeys[0].includes("v2"));
+    } finally {
+      uninstallFakeCaches();
+    }
+  });
+
+  it("AI failure (502) does not increment the daily counter", async () => {
+    const cache = installFakeCaches();
+    const env = {
+      AI_CHECK_LIMIT: {
+        async limit() {
+          return { success: true };
+        },
+      },
+      AI: {
+        async run() {
+          throw new Error("boom");
+        },
+      },
+    };
+    try {
+      const r = await readJson(
+        await handleAiCheck(
+          req({ category: "dentist", city: "Plano" }, { "CF-Connecting-IP": "7.7.7.7" }),
+          env,
+        ),
+      );
+      assert.equal(r.status, 502);
+      const counterKeys = [...cache.store.keys()].filter((k) => k.includes("/rl-"));
+      assert.equal(counterKeys.length, 0);
+    } finally {
+      uninstallFakeCaches();
+    }
+  });
+
+  it("exports CACHE_VERSION v2 and DAILY_LIMIT 10", () => {
+    assert.equal(CACHE_VERSION, "v2");
+    assert.equal(DAILY_LIMIT, 10);
   });
 });
 

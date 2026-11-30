@@ -14,6 +14,9 @@ export const PROMPTS = [
 
 export const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
+export const DAILY_LIMIT = 10;
+export const CACHE_VERSION = "v2";
+
 const SYS =
   "You are a helpful local recommendations assistant. Answer the question by naming specific real businesses. Reply ONLY with a numbered list of up to 5 business names, one per line, no descriptions. If you do not know real businesses there, reply exactly: UNKNOWN";
 
@@ -121,25 +124,38 @@ function extractText(res) {
   return "";
 }
 
-async function checkDailyCap(ip, ctx) {
+function dailyCounterKey(date, ipHash) {
+  return `https://ai-check.internal/rl-${CACHE_VERSION}/${date}/${ipHash}`;
+}
+
+function resultCacheKey(date, contentHash) {
+  return `https://ai-check.internal/res-${CACHE_VERSION}/${date}/${contentHash}`;
+}
+
+async function readDailyCount(ip) {
   try {
-    if (typeof caches === "undefined" || !caches.default) return { ok: true };
+    if (typeof caches === "undefined" || !caches.default) return 0;
     const date = utcDateStr();
     const hash = await sha256Hex(ip);
-    const keyUrl = `https://ai-check.internal/rl/${date}/${hash}`;
-    const cache = caches.default;
-    const existing = await cache.match(keyUrl);
-    let count = 0;
-    if (existing) {
-      const body = await existing.text();
-      count = parseInt(body, 10) || 0;
-    }
-    if (count >= 10) {
-      return { ok: false };
-    }
+    const keyUrl = dailyCounterKey(date, hash);
+    const existing = await caches.default.match(keyUrl);
+    if (!existing) return 0;
+    const body = await existing.text();
+    return parseInt(body, 10) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function incrementDailyCount(ip, count, ctx) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return;
+    const date = utcDateStr();
+    const hash = await sha256Hex(ip);
+    const keyUrl = dailyCounterKey(date, hash);
     const next = String(count + 1);
     const maxAge = secondsUntilUtcMidnight();
-    const putPromise = cache.put(
+    const putPromise = caches.default.put(
       keyUrl,
       new Response(next, {
         headers: { "Cache-Control": `max-age=${maxAge}`, "content-type": "text/plain" },
@@ -147,9 +163,8 @@ async function checkDailyCap(ip, ctx) {
     );
     if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
     else await putPromise;
-    return { ok: true };
   } catch {
-    return { ok: true };
+    /* ignore */
   }
 }
 
@@ -159,7 +174,7 @@ async function getResultCache(category, city) {
     const date = utcDateStr();
     const norm = `${category.toLowerCase().trim()}|${city.toLowerCase().trim()}`;
     const hash = await sha256Hex(norm);
-    const keyUrl = `https://ai-check.internal/res/${date}/${hash}`;
+    const keyUrl = resultCacheKey(date, hash);
     const hit = await caches.default.match(keyUrl);
     if (!hit) return null;
     const data = await hit.json();
@@ -175,7 +190,7 @@ async function putResultCache(category, city, payload, ctx) {
     const date = utcDateStr();
     const norm = `${category.toLowerCase().trim()}|${city.toLowerCase().trim()}`;
     const hash = await sha256Hex(norm);
-    const keyUrl = `https://ai-check.internal/res/${date}/${hash}`;
+    const keyUrl = resultCacheKey(date, hash);
     const putPromise = caches.default.put(
       keyUrl,
       new Response(JSON.stringify(payload), {
@@ -209,21 +224,18 @@ export async function handleAiCheck(request, env, ctx) {
   if (validated.error) return json({ error: validated.error }, 400);
   const { category, city, name } = validated;
 
-  const ip = request.headers.get("CF-Connecting-IP") || "anon";
+  const ipRaw = request.headers.get("CF-Connecting-IP");
+  const ip = ipRaw == null ? "" : String(ipRaw).trim();
+  const hasIp = ip.length > 0;
 
-  if (env.AI_CHECK_LIMIT) {
+  if (hasIp && env.AI_CHECK_LIMIT) {
     const { success } = await env.AI_CHECK_LIMIT.limit({ key: ip });
     if (!success) {
       return json(
-        { error: "Too many checks. Please wait a minute and try again." },
+        { error: "Too many checks in a minute. Please wait a minute and try again." },
         429,
       );
     }
-  }
-
-  const daily = await checkDailyCap(ip, ctx);
-  if (!daily.ok) {
-    return json({ error: "Daily limit reached. Try again tomorrow." }, 429);
   }
 
   const cached = await getResultCache(category, city);
@@ -242,6 +254,19 @@ export async function handleAiCheck(request, env, ctx) {
       out.mentionedIn = null;
     }
     return json(out, 200);
+  }
+
+  let dailyCount = 0;
+  if (hasIp) {
+    dailyCount = await readDailyCount(ip);
+    if (dailyCount >= DAILY_LIMIT) {
+      return json(
+        {
+          error: `You've used today's ${DAILY_LIMIT} free checks. Please try again tomorrow.`,
+        },
+        429,
+      );
+    }
   }
 
   if (!env.AI) {
@@ -329,6 +354,10 @@ export async function handleAiCheck(request, env, ctx) {
     mentionedIn: null,
   };
   await putResultCache(category, city, cachePayload, ctx);
+
+  if (hasIp) {
+    await incrementDailyCount(ip, dailyCount, ctx);
+  }
 
   return json(payload, 200);
 }
