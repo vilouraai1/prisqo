@@ -1,33 +1,7 @@
 #!/bin/bash
-# Daily Reddit hunt (HM-41). Called by launchd (com.vilouraai.reddit-hunt.plist) at 6:00 AM local time.
-# The Mac must be set to America/Chicago so 6:00 AM is 6:00 AM CT, across CST/CDT changes.
-#
-# Install (a human does this; nothing here runs launchctl):
-#   1. Edit com.vilouraai.reddit-hunt.plist: replace REPLACE_WITH_PRISQO_CHECKOUT with the local
-#      prisqo checkout path, and /Users/adhi with your home folder if it differs.
-#   2. cp ops/reddit-hunt/com.vilouraai.reddit-hunt.plist ~/Library/LaunchAgents/
-#   3. Later, by hand: launchctl load ~/Library/LaunchAgents/com.vilouraai.reddit-hunt.plist
-#
-# This script never calls kdispatch or any model, never posts, never commits, never calls Slack.
+# Retired daily 6:00 AM entry point. Jilsha asked on 2026-11-29 for a weekly
+# Monday 6:00 PM CT run instead. This file now execs run_weekly.sh so a stale
+# launchd job cannot keep scanning every morning. Install the updated plist
+# (Weekday=1, Hour=18) from com.vilouraai.reddit-hunt.plist.
 set -euo pipefail
-
-CHECKOUT="${CHECKOUT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-BASE="$HOME/kiwi-work/reddit-hunt"
-mkdir -p "$BASE/out" "$BASE/logs"
-
-status=0
-summary=$(python3 "$CHECKOUT/ops/reddit-hunt/hunt.py" \
-  --subs-file "$CHECKOUT/ops/reddit-hunt/subs.txt" \
-  --db "$BASE/hunt.db" \
-  --out-dir "$BASE/out") || status=$?
-
-weekly=""
-if [ "$(TZ=America/Chicago date +%u)" = "1" ]; then
-  wstatus=0
-  python3 "$CHECKOUT/ops/reddit-hunt/weekly.py" --out-dir "$BASE/out" \
-    --week-ending "$(TZ=America/Chicago date +%F)" >/dev/null || wstatus=$?
-  weekly=" weekly_exit=$wstatus"
-fi
-
-echo "$(TZ=America/Chicago date '+%F %T %Z') hunt_exit=$status${weekly} ${summary}" >> "$BASE/logs/hunt.stdout.log"
-exit "$status"
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run_weekly.sh" "$@"

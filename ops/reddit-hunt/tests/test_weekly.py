@@ -81,6 +81,22 @@ class TestWeekly(unittest.TestCase):
         text, ranked = weekly.build(self.d, dt.date(2026, 11, 30))  # window 11-24..11-30
         self.assertNotIn("t1a", text)
 
+    def test_fallback_to_hunt_csv_when_no_triage(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        with open(os.path.join(d, "2026-11-29.csv"), "w") as f:
+            f.write("rank,id,sub,created_utc,prescore,pain_hits,money_hits,author,title,permalink\n")
+            f.write("1,p1,HVAC,1,12,x,y,ann,Owner would pay for missed-call coverage,https://www.reddit.com/r/HVAC/comments/p1/a/\n")
+            f.write("2,p2,Etsy,1,9,x,y,bob,Etsy seller drowning in listing rewrites,https://www.reddit.com/r/EtsySellers/comments/p2/b/\n")
+            f.write("3,p3,bookkeeping,1,6,x,y,cam,Spreadsheet cleanup every month,https://www.reddit.com/r/bookkeeping/comments/p3/c/\n")
+        text, ranked = weekly.build(d, dt.date(2026, 11, 29))
+        self.assertEqual(len(ranked), 3)
+        self.assertIn("code-scored", text)
+        self.assertIn("/r/HVAC/comments/p1/a", text)
+        self.assertIn("/r/EtsySellers/comments/p2/b", text)
+        self.assertIn("/r/bookkeeping/comments/p3/c", text)
+        self.assertIn("Nothing was posted", text)
+
 
 if __name__ == "__main__":
     unittest.main()

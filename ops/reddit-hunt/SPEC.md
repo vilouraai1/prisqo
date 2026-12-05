@@ -87,6 +87,17 @@ kdispatch (separate, not inside launchd)
 
 launchd must not call kdispatch or any model. A hung or missing model must not block tomorrow's scan. Kiwi (or a later factory job) runs triage after the daily file exists.
 
+## 4a. Schedule update (2026-11-29)
+
+Jilsha asked for a weekly run, not a daily 6:00 AM scan: every Monday at 6:00 PM America/Chicago, with a 7-day lookback, focused on problems people say they would pay to fix.
+
+- `run_weekly.sh` is the launchd entry point. `run_daily.sh` now execs that script so a stale 6:00 AM job cannot keep a daily cadence.
+- `hunt.py` lookback is set with `--hours`, `--days`, or `REDDIT_HUNT_HOURS` / `REDDIT_HUNT_DAYS`. The weekly runner passes `--days` equivalent `--hours 168`.
+- `--pay-focus` (or `REDDIT_HUNT_PAY_FOCUS`) boosts posts that say they would pay for a fix.
+- `--max-pages` (weekly default 8) lets a 7-day window page further than the original 2-page cap, still at 2 seconds between requests.
+- After the scan, `run_weekly.sh` tries a free factory agent via `kdispatch route summary` and writes `out/YYYY-MM-DD-triage.md`. If no agent is idle, triage is skipped and `weekly.py` uses the code-scored top 20%.
+- The plist uses `StartCalendarInterval` `Weekday=1` (Monday), `Hour=18`, `Minute=0`. The Mac must stay on America/Chicago. Do not use a daily 6:00 AM interval.
+
 ## 5. `hunt.py` — behavior
 
 ### 5.1 CLI
